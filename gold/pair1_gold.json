@@ -1,0 +1,21 @@
+{
+  "pair_id": "saraswat-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Replacing the inner product with a learned MLP similarity function (NCF / NeuMF) beats dot-product Matrix Factorization on implicit-feedback recommendation tasks.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 4.2 (Figures 4-5), Section 4.2.1 (Table 2), and Section 4.4 (Tables 3-4): On MovieLens-1M and Pinterest (leave-one-out split), NeuMF reaches HR@10 = 0.730 / NDCG@10 = 0.447 on MovieLens (factors = 64) and HR@10 = 0.880 / NDCG@10 = 0.558 on Pinterest (factors = 16). That's a 4.5% and 4.9% average relative gain over MF baselines eALS and BPR (p < 0.01). Adding deeper MLP layers also steadily improves scores.",
+  "evidence_b": "Section 3.3 (Figure 2), Section 3.4 (Table 1), and Section 4.2 (Figure 3): Re-running the exact same MovieLens-1M and Pinterest splits with a properly tuned, L2-regularized dot-product MF baseline at matched embedding dimension (d = 192) flips the result. Standard MF gets HR@10 = 0.7294 / NDCG@10 = 0.4523 on MovieLens and HR@10 = 0.8895 / NDCG@10 = 0.5794 on Pinterest, beating MLP across all dimensions and beating reproducible NeuMF (HR@10 = 0.7093 / 0.8777). Synthetic tests in Section 4.2 also show MLPs struggle just to approximate a plain dot product as d grows.",
+  "explanation": "Paper A claims that learning non-linear user-item interactions with MLPs and NeuMF beats Matrix Factorization on MovieLens-1M and Pinterest. Paper B reruns the same splits and evaluation setup, but tunes an L2-regularized dot-product MF baseline on a proper validation set and compares models at equal embedding dimensions. The NCF advantage disappears. Plain dot-product MF beats both MLP and NeuMF, and it's much cheaper to serve at scale with maximum inner product search."
+}

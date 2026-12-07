@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Large language models have spontaneously developed human-like Theory of Mind abilities, successfully solving standard false-belief tasks.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A evaluates LLMs on standard false-belief tasks without modification and concludes that models like GPT-3 have spontaneously acquired Theory of Mind capabilities comparable to young children. Paper B examines the same purported success cases and demonstrates that minor, trivial variations to the task formulations completely overturn the performance results. The disagreement arises from how sensitivity to prompt variations and task robustness test the validity of the models' underlying reasoning capabilities."
+}

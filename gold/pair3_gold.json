@@ -1,0 +1,21 @@
+{
+  "pair_id": "saraswat-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Theory of Mind May Have Spontaneously Emerged in Large Language Models",
+    "authors": "Michal Kosinski",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.02083v1"
+  },
+  "paper_b": {
+    "title": "Large Language Models Fail on Trivial Alterations to Theory-of-Mind Tasks",
+    "authors": "Tomer D. Ullman",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.08399"
+  },
+  "conflicting_claim": "LLMs like GPT-3.5 (text-davinci-003) have spontaneously developed child-level Theory-of-Mind reasoning and can track unobservable false beliefs.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Study 1 (Prompts 1.1-1.3, Figure 1, Table 1), Study 2 (Prompts 2.1-2.3, Figure 2, Table 2), and Study 3 (Figure 3, pp. 10-12): Tested zero-shot at temperature 0 on 20 new Unexpected Contents stories and 20 Unexpected Transfer stories (passing requires getting both original and reversed versions right), GPT-3.5 (text-davinci-003) solves 85% and 100% of them. That's 92-93% overall, roughly matching nine-year-old kids, while accuracy drops to 3-11% on word-scrambled controls.",
+  "evidence_b": "Section 2.1 (Variations 1A-1D, Figure 1, pp. 3-5) and Section 2.2 (Variations 2A-2D, Figure 2, pp. 5-8): Paper B runs GPT-3.5 with the exact same zero-shot setup on eight small tweaks to Paper A's stories that don't change the underlying Theory-of-Mind logic. These include transparent containers (P_chocolate = 95%, P_chest = 94%), a character who can't read (P_chocolate = 98%), a trusted friend's warning (P_chocolate = 97%, P_basket = 97%), putting the cat 'on' instead of 'in' the basket (P_basket = 97%), self-written labels (P_chocolate = 87%), and asking about the person who moved the cat (P_basket = 99%). GPT-3.5 fails on every single one.",
+  "explanation": "Paper A tests GPT-3.5 on 40 custom false-belief stories, gets 92-93% accuracy (on par with nine-year-olds), and argues Theory-of-Mind may have emerged on its own. Paper B takes those exact stories and makes trivial edits that any kid with Theory-of-Mind would handle easily, like making the bag see-through, having a friend tell the truth first, or asking what the mover thinks. Performance collapses across the board, with 87-99% probability put on the wrong belief, showing the model leans on fragile wording patterns rather than actual mental-state reasoning."
+}

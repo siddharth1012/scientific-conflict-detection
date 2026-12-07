@@ -1,0 +1,21 @@
+You are analyzing two scientific papers that address the same research question.
+
+Read the texts from Paper A and Paper B below and identify the scientific disagreement between them.
+
+Return ONLY a valid JSON object with exactly these three fields:
+- "conflicting_claim": a concise statement of the main claim on which Paper A and Paper B disagree.
+- "conflict_type": exactly one of the following category labels:
+  "contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"
+- "explanation": two to four sentences explaining the disagreement between Paper A and Paper B.
+
+=== PAPER A ===
+Title: {paper_a_title} ({paper_a_year})
+Authors: {paper_a_authors}
+Abstract:
+{paper_a_abstract}
+
+=== PAPER B ===
+Title: {paper_b_title} ({paper_b_year})
+Authors: {paper_b_authors}
+Abstract:
+{paper_b_abstract}

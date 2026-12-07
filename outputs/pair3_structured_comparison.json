@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A claims that GPT-3 spontaneously acquired human-like Theory of Mind abilities comparable to 7-to-9-year-old children on false-belief tasks, whereas Paper B claims that these reported successes collapse when subjected to small, trivial alterations that maintain the underlying principles of ToM.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A evaluates language models on standard false-belief tasks without examples and concludes that Theory of Mind capabilities emerged spontaneously in newer versions of GPT-3. Paper B critiques this evaluation setup by demonstrating that small variations in the task framing turn the performance results on their head. Rather than a pure replication failure or simple contradictory output on identical tasks, Paper B targets the robustness of Paper A's experimental design and evaluation assumptions under trivial alterations."
+}

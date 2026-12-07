@@ -1,0 +1,11 @@
+# Environment & secrets
+.env
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Assignment specification
+Assignment_1_Prompting.pdf

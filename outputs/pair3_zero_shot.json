@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A claims that large language models have spontaneously emerged with Theory-of-Mind capabilities comparable to human children, whereas Paper B argues that these successes are fragile and fail when trivial alterations are made to the tasks.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A administers classic false-belief tasks without examples and concludes that newer language models successfully solve a high percentage of these tasks, indicating the spontaneous emergence of Theory of Mind. Conversely, Paper B examines these purported success cases and demonstrates that making small, principled variations to the tasks completely reverses the models' performance. Thus, the disagreement centers on whether LLMs possess genuine robust ToM capabilities or merely brittle performance that collapses under trivial task alterations."
+}

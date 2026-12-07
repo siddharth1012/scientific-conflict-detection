@@ -1,0 +1,21 @@
+{
+  "pair_id": "saraswat-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1902.10186"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1908.04626"
+  },
+  "conflicting_claim": "Standard RNN attention weights don't give meaningful explanations for NLP predictions because very different counterfactual attention weights produce almost the exact same outputs.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 4.1 (Table 2, Figures 2-4) and Section 4.2 (Algorithms 2-3, Figures 6-8): Across classification, QA, and NLI tasks, BiLSTM attention correlates poorly with gradient and leave-one-out feature importance (mean Kendall tau ~0.08-0.47). When the authors freeze the encoder states and randomly shuffle or adversarially optimize attention weights per test example, they find distributions near the 0.69 JS divergence ceiling that barely move the output (TVD <= 0.01 for classification, 0.05 for QA).",
+  "evidence_b": "Section 2.1 (Figure 1), Section 3.2 (Table 2), Section 3.4 (Table 3), Section 4 (Table 4, Figure 5), and Section 5: Changing attention weights post-hoc on single examples detaches them from the trained network, and several tested datasets don't even need attention (e.g., frozen uniform weights match base F1 on AG News at 0.960 vs. 0.964 and 20News at 0.934 vs. 0.942). When Paper B trains an end-to-end adversarial model and feeds the weights into a non-contextual diagnostic MLP (Table 3), base LSTM attention beats the adversarial weights by a wide margin (IMDb F1 0.905 vs. 0.700; SST 0.824 vs. 0.592). Section 5 also notes that explanations only need to be plausible, not unique.",
+  "explanation": "Paper A says RNN attention weights aren't valid explanations because you can swap in completely different weights per test instance without changing the prediction. Paper B pushes back on how that test was run. Freezing the model and hand-picking new weights per example breaks the trained link between layers, ignores tasks where uniform attention already works fine, and treats exclusivity as required for explainability. Once Paper B tests end-to-end adversarial training, random-seed variance, and a diagnostic MLP, trained attention clearly carries real token-level signal that adversarial weights lose."
+}

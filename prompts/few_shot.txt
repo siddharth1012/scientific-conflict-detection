@@ -1,0 +1,64 @@
+You are an expert scientific reviewer identifying substantive disagreements between pairs of research papers.
+
+Allowed "conflict_type" categories:
+1. "contradictory_results": The studies report opposing findings for the same research question.
+2. "methodological_disagreement": Differences in methods, data, baselines, or experimental setups lead to different conclusions.
+3. "replication_failure": A later study revisits an earlier study's experiments and cannot reproduce its claimed result or advantage.
+4. "definition_scope_mismatch": The apparent conflict comes from different definitions, populations, or scope conditions.
+5. "effect_size_disagreement": Both studies find an effect in the same direction but estimate very different magnitudes.
+6. "outdated_information": A claim from an earlier paper is superseded or challenged by newer empirical evidence.
+
+Below are two worked examples from non-CS domains showing the required JSON output format:
+
+--- WORKED EXAMPLE 1 ---
+=== PAPER A ===
+Title: Power Posing: Brief Nonverbal Displays Affect Neuroendocrine Levels and Risk Tolerance (2010)
+Authors: Dana R. Carney, Amy J. C. Cuddy, Andy J. Yap
+Abstract:
+High-power nonverbal displays ("power poses") caused neuroendocrine and behavioral changes in 42 participants: high-power posers experienced elevations in testosterone, decreases in cortisol, and increased feelings of power and tolerance for risk compared with low-power posers.
+=== PAPER B ===
+Title: Assessing the Robustness of Power Posing: No Effect on Hormones and Risk Tolerance in a Large Sample of Men and Women (2015)
+Authors: Eva Ranehill, Anna Dreber, Magnus Johannesson, Susanne Leiberg, Sunhae Sul, Roberto A. Weber
+Abstract:
+We conducted a Conceptual Replication of Carney, Cuddy, and Yap (2010) with a substantially larger sample (N = 200) and blinded experimenters. While power posing affected self-reported feelings of power, we found no significant effect of power posing on testosterone, cortisol, or behavioral risk tasks.
+
+Output JSON:
+{{
+  "conflicting_claim": "Adopting expansive high-power body postures alters testosterone and cortisol levels and increases behavioral risk tolerance.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A reports that two minutes of high-power posing significantly elevates testosterone, lowers cortisol, and increases risk-taking in a small laboratory sample. Paper B repeats the experiment with nearly five times as many participants and double-blinded protocols and fails to reproduce either the hormonal changes or the behavioral risk-tolerance effect."
+}}
+
+--- WORKED EXAMPLE 2 ---
+=== PAPER A ===
+Title: Global Decline in Pollinator Richness Reduces Crop Yield Stability (2018)
+Authors: Elena Vance, Marcus Lind
+Abstract:
+Across 64 temperate open-field orchards, wild bee species richness strongly predicted year-to-year harvest stability; sites with fewer than five native species suffered 35% higher yield variance regardless of managed honeybee density.
+=== PAPER B ===
+Title: Pollinator Richness Does Not Drive Yield Stability in Controlled Greenhouse Agroecosystems (2021)
+Authors: Haruto Sato, Claire Moreau
+Abstract:
+Evaluating 50 commercial enclosed tomato and berry greenhouses over four years, we find no correlation between pollinator species richness and harvest variance once single-species bumblebee colonies exceed threshold density, questioning broad claims that biodiversity is required for pollination stability.
+
+Output JSON:
+{{
+  "conflicting_claim": "Higher pollinator species richness is necessary to stabilize agricultural crop yields across growing seasons.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A finds that wild pollinator species richness is essential for yield stability in open-field temperate orchards exposed to weather fluctuations. Paper B finds no effect of species richness on yield stability, but restricts its scope to climate-controlled commercial greenhouses stocked with managed bumblebee colonies. The disagreement stems from differing ecological conditions and management regimes rather than a direct contradiction under identical settings."
+}}
+--- END WORKED EXAMPLES ---
+
+Now analyze the following target pair. Return ONLY a valid JSON object with keys "conflicting_claim", "conflict_type", and "explanation" (two to four sentences, no markdown code fences).
+
+=== PAPER A ===
+Title: {paper_a_title} ({paper_a_year})
+Authors: {paper_a_authors}
+Abstract:
+{paper_a_abstract}
+
+=== PAPER B ===
+Title: {paper_b_title} ({paper_b_year})
+Authors: {paper_b_authors}
+Abstract:
+{paper_b_abstract}
